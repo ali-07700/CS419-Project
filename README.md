@@ -8,21 +8,9 @@ The images are the xView2 challenge training set. They are not stored in this re
 
 On this machine the training release is `../Dataset/train`. Each pair is `images/{id}_pre_disaster.png`, `images/{id}_post_disaster.png`, and `labels/{id}_post_disaster.json`. Pixel polygons are the `xy` entries of that JSON. The progress notebook does not read Mexico City or Palu.
 
-Correlation loss for the progress report is [src/correlation_loss.ipynb](src/correlation_loss.ipynb). It copies the preprocessing below and scores luminance correlation on 13 practice pairs. Each score writes under its own folder, with `progress/` for the midpoint run and `final/` for the later full pass:
+Each technique has its own folder under `src/` and under `outputs/`. Inside that folder, `progress/` is the 13-pair midpoint and `final/` is the later full pass. The aim tree is at the end of this file.
 
-```
-outputs/correlation_loss/progress/tables/
-outputs/correlation_loss/progress/figures/
-outputs/correlation_loss/final/tables/
-outputs/correlation_loss/final/figures/
-outputs/change_vector/...
-outputs/morphology/...
-outputs/lab_histogram/...
-outputs/texture_contrast/...
-outputs/fusion/final/...
-```
-
-`tables/` holds the CSV and the metrics file. `figures/` holds the PNGs. The CSV columns stay `image_id`, `building_id`, `score`, and `n_pixels`, so the tables can be joined after every score has finished. This notebook fills `outputs/correlation_loss/progress/` only.
+`tables/` holds the CSV and the metrics file. `figures/` holds the PNGs. The CSV columns stay `image_id`, `building_id`, `score`, and `n_pixels`, so the tables can be joined after every score has finished.
 
 OpenCV is not in the system Python. The environment is the same stack as Lab 1. Run the notebook from this folder or from `src/`:
 
@@ -30,7 +18,7 @@ OpenCV is not in the system Python. The environment is the same stack as Lab 1. 
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute src/correlation_loss.ipynb --inplace
+jupyter nbconvert --to notebook --execute src/correlation_loss/progress/correlation_loss.ipynb --inplace
 ```
 
 If the data are not at `../Dataset/train`, set `XVIEW2_ROOT` to the `train` directory. For Colab, zip only those 13 pairs so the archive still contains `train/images` and `train/labels`, unzip it, and point `XVIEW2_ROOT` at that `train` folder. The full training set stays on the local disk.
@@ -71,12 +59,21 @@ The minimum on that fused pass is a destroyed-versus-rest F1 of 0.35, a major-or
 
 Start now.
 
-Run morphological profile, GLCM texture contrast, and change-vector magnitude on the eight practice events. Write:
+Run these notebooks, in any order. Each one is the progress notebook for that score, pointed at the eight practice events and at `outputs/<technique>/final/`:
+
+- `src/fusion/final/practice_split.ipynb`
+- `src/change_vector/final/change_vector.ipynb`
+- `src/texture_contrast/final/texture_contrast.ipynb`
+- `src/morphology/final/morphological_profile.ipynb`
+
+They write:
 
 - `outputs/morphology/final/tables/morphology_practice.csv`
 - `outputs/texture_contrast/final/tables/texture_practice.csv`
 - `outputs/change_vector/final/tables/change_vector_practice.csv`
 - `outputs/fusion/final/practice_split.csv` with `image_id` and `split`
+
+Each score also writes a metrics file and the same figures as the progress run: class boxplot, event bars, histogram, threshold curve, and destroyed and intact examples. Those files are under `outputs/<score>/final/tables/` and `outputs/<score>/final/figures/`. The descriptive cut in the metrics file is not `frozen_params.txt`.
 
 Ali is finished when those four files are written.
 
@@ -133,3 +130,44 @@ Run GLCM texture contrast and the morphological profile on `mexico-earthquake` a
 Apply `frozen_params.txt` once to the five evaluation CSVs. Write `outputs/fusion/final/evaluation_metrics.txt` for Palu, for Mexico City, and for the pool, with Mexico City destroyed counts beside the F1. Write the area error on Palu and on the pooled evaluation, Mexico City beside them, and the area IoU, on the original un-eroded polygons.
 
 Mehmet Ali is finished when those files are written.
+
+## Where code and results go
+
+```
+outputs/
+  change_vector/progress/tables
+  change_vector/progress/figures
+  change_vector/final/tables
+  change_vector/final/figures
+  texture_contrast/progress/tables
+  texture_contrast/progress/figures
+  texture_contrast/final/tables
+  texture_contrast/final/figures
+  morphology/progress/tables
+  morphology/progress/figures
+  morphology/final/tables
+  morphology/final/figures
+  lab_histogram/progress/tables
+  lab_histogram/progress/figures
+  lab_histogram/final/tables
+  lab_histogram/final/figures
+  correlation_loss/progress/tables
+  correlation_loss/progress/figures
+  correlation_loss/final/tables
+  correlation_loss/final/figures
+  fusion/final/tables
+src/
+  change_vector/progress/change_vector.ipynb
+  change_vector/final/change_vector.ipynb
+  texture_contrast/progress/texture_contrast.ipynb
+  texture_contrast/final/texture_contrast.ipynb
+  morphology/progress/morphological_profile.ipynb
+  morphology/final/morphological_profile.ipynb
+  lab_histogram/progress/lab_histogram.ipynb
+  correlation_loss/progress/correlation_loss.ipynb
+  data_check/progress/data_check.ipynb
+  comparison/progress/progress_comparison.ipynb
+  fusion/final/practice_split.ipynb
+```
+
+`tables/` holds the CSV and the metrics file. `figures/` holds the PNGs. `practice_split.csv` is written directly in `outputs/fusion/final/`. Lab and correlation do not have a final notebook yet. Their `final/` folders are for that later pass.

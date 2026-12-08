@@ -1,0 +1,17 @@
+class, n, mean, median
+no-damage, 59905, 40.7725, 33.8304
+minor-damage, 14869, 55.5186, 47.8670
+major-damage, 13572, 52.5136, 43.3687
+destroyed, 8259, 69.0979, 59.8768
+event, no-damage n, no-damage mean, destroyed n, destroyed mean
+guatemala-volcano, 639, 52.8325, 25, 93.8501
+hurricane-florence, 4689, 45.9470, 54, 78.3044
+hurricane-harvey, 11423, 36.2248, 401, 63.2070
+hurricane-matthew, 2515, 66.8996, 2147, 69.6359
+hurricane-michael, 14588, 46.9249, 757, 73.2896
+midwest-flooding, 8128, 41.6242, 75, 75.5732
+santa-rosa-wildfire, 9285, 27.8722, 3471, 62.7913
+socal-fire, 8638, 38.1532, 1329, 82.8845
+threshold, 54.772, destroyed_f1, 0.2808, precision, 0.1853, recall, 0.5792
+undamaged_false_positive_rate, 0.1815, tp, 4784, fp, 21037, fn, 3475
+Eight practice events. This cut is descriptive on that pass. It is not frozen_params.txt. Mexico City and Palu were not opened.
