@@ -1,0 +1,10 @@
+feature, weight, fit_mean, fit_std
+correlation_loss, 0.300000, 0.595694, 0.285498
+change_vector, 0.000000, 47.539611, 29.927315
+morphology, 0.500000, 5.430017, 3.005980
+lab_histogram, 0.200000, 0.350595, 0.284114
+texture_contrast, 0.000000, 0.163193, 0.239130
+cut_1_minor, 0.123000
+cut_2_major, 0.423000
+cut_3_destroyed, 0.630000
+note, Eight practice events only (fit=1806 pairs/67855 buildings; holdout=759 pairs/28750 buildings). Mexico City and Palu were not opened.
