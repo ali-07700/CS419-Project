@@ -79,9 +79,13 @@ Ali is finished when those four files are written.
 
 ### Zeynep
 
-Start when Ali's four files are written.
+These notebooks are finished. They score the eight practice events, join the five practice scores, fit the official fusion and the Gaussian Bayes column on the fit split, and score the holdout once:
 
-Run the Lab histogram distance and correlation loss on the eight practice events. Join all five practice scores on `image_id` and `building_id` with the split column. Fit the shared rule on the pooled fit split, fit Gaussian Bayes under the same false-positive cap, and score the holdout once. If the holdout undamaged false-positive rate is above 0.25, raise the lowest cut only. Write:
+- `src/lab_histogram/final/lab_histogram.ipynb`
+- `src/correlation_loss/final/correlation_loss.ipynb`
+- `src/fusion/final/fusion_fit.ipynb`
+
+The files they wrote are:
 
 - `outputs/lab_histogram/final/tables/lab_histogram_practice.csv`
 - `outputs/correlation_loss/final/tables/correlation_practice.csv`
@@ -89,7 +93,7 @@ Run the Lab histogram distance and correlation loss on the eight practice events
 - `outputs/fusion/final/frozen_params.txt` with the five weights, five fit means, five fit standard deviations, and three cuts
 - `outputs/fusion/final/fusion_holdout.txt`
 
-Zeynep is finished when those files are written. Later parts use this frozen file as it stands.
+The frozen weights are morphology 0.5, correlation loss 0.3, Lab 0.2, and zero on change-vector and texture. The holdout undamaged false-positive rate is 0.2167, so the lowest cut stayed as fit. Holdout destroyed F1 is 0.4444. That number is the practice holdout check. It is not the earthquake minimum or target. Later parts use this frozen file as it stands. Mexico City and Palu were not opened.
 
 ### Furkan
 
@@ -155,7 +159,12 @@ outputs/
   correlation_loss/progress/figures
   correlation_loss/final/tables
   correlation_loss/final/figures
+  fusion/final/practice_split.csv
+  fusion/final/practice_joined.csv
+  fusion/final/frozen_params.txt
+  fusion/final/fusion_holdout.txt
   fusion/final/tables
+  fusion/final/figures
 src/
   change_vector/progress/change_vector.ipynb
   change_vector/final/change_vector.ipynb
@@ -164,10 +173,13 @@ src/
   morphology/progress/morphological_profile.ipynb
   morphology/final/morphological_profile.ipynb
   lab_histogram/progress/lab_histogram.ipynb
+  lab_histogram/final/lab_histogram.ipynb
   correlation_loss/progress/correlation_loss.ipynb
+  correlation_loss/final/correlation_loss.ipynb
   data_check/progress/data_check.ipynb
   comparison/progress/progress_comparison.ipynb
   fusion/final/practice_split.ipynb
+  fusion/final/fusion_fit.ipynb
 ```
 
-`tables/` holds the CSV and the metrics file. `figures/` holds the PNGs. `practice_split.csv` is written directly in `outputs/fusion/final/`. Lab and correlation do not have a final notebook yet. Their `final/` folders are for that later pass.
+`tables/` holds the CSV and the metrics file. `figures/` holds the PNGs. `practice_split.csv`, `practice_joined.csv`, `frozen_params.txt`, and `fusion_holdout.txt` are written directly in `outputs/fusion/final/`.
