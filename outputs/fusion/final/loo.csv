@@ -1,0 +1,6 @@
+dropped,destroyed_f1,precision,recall,undamaged_fpr
+correlation_loss,0.442204,0.352671,0.592664,0.216170
+change_vector,0.444375,0.328338,0.687259,0.216686
+morphology,0.371110,0.283211,0.538127,0.250000
+lab_histogram,0.418139,0.300847,0.685328,0.194610
+texture_contrast,0.444375,0.328338,0.687259,0.216686
