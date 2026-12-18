@@ -1,0 +1,42 @@
+frozen, correlation_loss=0.3, change_vector=0.0, morphology=0.5, lab_histogram=0.2, texture_contrast=0.0, c1=0.123000, c2=0.423000, c3=0.630000
+set, pairs, buildings, no-damage, minor-damage, major-damage, destroyed
+palu-tsunami, 111, 30993, 25455, 1, 571, 4966
+mexico-earthquake, 120, 32196, 32066, 110, 18, 2
+pooled, 231, 63189, 57521, 111, 589, 4968
+destroyed_vs_rest, set, f1, precision, recall, n_destroyed, tp, fp, fn
+destroyed_vs_rest, palu-tsunami, 0.3697, 0.4219, 0.3290, 4966, 1634, 2239, 3332
+destroyed_vs_rest, mexico-earthquake, 0.0001, 0.0001, 0.5000, 2, 1, 15376, 1
+destroyed_vs_rest, pooled, 0.1350, 0.0849, 0.3291, 4968, 1635, 17615, 3333
+major_or_destroyed, set, f1, precision, recall, n_major_or_destroyed, tp, fp, fn
+major_or_destroyed, palu-tsunami, 0.4584, 0.4491, 0.4681, 5537, 2592, 3180, 2945
+major_or_destroyed, mexico-earthquake, 0.0011, 0.0006, 0.5500, 20, 11, 19341, 9
+major_or_destroyed, pooled, 0.1697, 0.1036, 0.4684, 5557, 2603, 22521, 2954
+undamaged_fpr, set, rate, n_no_damage, graded_minor_or_worse
+undamaged_fpr, palu-tsunami, 0.2069, 25455, 5267
+undamaged_fpr, mexico-earthquake, 0.7663, 32066, 24572
+undamaged_fpr, pooled, 0.5187, 57521, 29839
+macro_f1, set, macro, no-damage, minor-damage, major-damage, destroyed
+macro_f1, palu-tsunami, 0.3122, 0.8539, 0.0000, 0.0251, 0.3697
+macro_f1, mexico-earthquake, 0.0963, 0.3787, 0.0055, 0.0010, 0.0001
+macro_f1, pooled, 0.1965, 0.6374, 0.0034, 0.0102, 0.1350
+area, set, damaged, reference_m2, predicted_m2, predicted_over_reference, area_error, area_iou
+area, palu-tsunami, destroyed, 534245.3, 234443.2, 0.4388, 0.5612, 0.2196
+area, mexico-earthquake, destroyed, 870.7, 2847679.2, 3270.5482, 3269.5482, 0.0003
+area, pooled, destroyed, 535116.0, 3082122.4, 5.7597, 4.7597, 0.0400
+area, palu-tsunami, major_or_destroyed, 685783.1, 407662.5, 0.5944, 0.4056, 0.2947
+area, mexico-earthquake, major_or_destroyed, 6790.8, 3861052.9, 568.5680, 567.5680, 0.0009
+area, pooled, major_or_destroyed, 692573.9, 4268715.4, 6.1636, 5.1636, 0.0536
+confusion, set, true class, predicted no-damage, minor-damage, major-damage, destroyed
+confusion, palu-tsunami, no-damage, 20188, 2087, 994, 2186
+confusion, palu-tsunami, minor-damage, 1, 0, 0, 0
+confusion, palu-tsunami, major-damage, 392, 95, 31, 53
+confusion, palu-tsunami, destroyed, 1250, 1208, 874, 1634
+confusion, mexico-earthquake, no-damage, 7494, 5315, 3961, 15296
+confusion, mexico-earthquake, minor-damage, 11, 15, 12, 72
+confusion, mexico-earthquake, major-damage, 5, 3, 2, 8
+confusion, mexico-earthquake, destroyed, 0, 1, 0, 1
+confusion, pooled, no-damage, 27682, 7402, 4955, 17482
+confusion, pooled, minor-damage, 12, 15, 12, 72
+confusion, pooled, major-damage, 397, 98, 33, 61
+confusion, pooled, destroyed, 1250, 1209, 874, 1635
+Frozen parameters from frozen_params.txt applied once to the five evaluation tables. Mexico City has 2 destroyed buildings, so its destroyed F1 and destroyed area rest on that count. Areas are the shoelace formula on the original un-eroded polygons times the label-fit pixel area of each image.
