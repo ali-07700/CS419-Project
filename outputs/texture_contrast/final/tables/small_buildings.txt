@@ -1,0 +1,18 @@
+buildings scored, 96605
+filled polygon under 40 pixels, 162, 0.0017
+eroded interior under 40 pixels (original polygon used), 1592, 0.0165
+class, n, polygon under 40, interior under 40
+no-damage, 59905, 90, 866
+minor-damage, 14869, 18, 247
+major-damage, 13572, 19, 156
+destroyed, 8259, 35, 323
+event, n, polygon under 40, interior under 40
+guatemala-volcano, 682, 11, 47
+hurricane-florence, 6120, 22, 212
+hurricane-harvey, 22725, 21, 103
+hurricane-matthew, 13155, 42, 479
+hurricane-michael, 22454, 18, 221
+midwest-flooding, 8471, 13, 167
+santa-rosa-wildfire, 12897, 9, 105
+socal-fire, 10101, 26, 258
+median score, interior under 40, 0.3232, interior 40 or more, 0.0914
